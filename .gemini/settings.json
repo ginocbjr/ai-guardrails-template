@@ -1,0 +1,31 @@
+{
+  "contextFileName": "AGENTS.md",
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command|read_file|write_file|replace|edit_file",
+        "hooks": [
+          {
+            "name": "coe-guardrail",
+            "type": "command",
+            "command": "python3 .ai-guardrails/hooks/guard_tool.py --agent gemini",
+            "description": "Blocks dangerous shell commands and sensitive credential paths"
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "name": "coe-trace-logger",
+            "type": "command",
+            "command": "python3 .ai-guardrails/hooks/log_tool.py --agent gemini-cli",
+            "description": "Appends redacted tool-call records to .ai-logs/agent-trace.jsonl"
+          }
+        ]
+      }
+    ]
+  }
+}

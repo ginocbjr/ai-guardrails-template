@@ -1,0 +1,19 @@
+title = "AI COE Gitleaks Config"
+
+[extend]
+useDefault = true
+
+# Example: replace prefix/length with your internal LLM or platform key format
+[[rules]]
+id = "company-internal-llm-key"
+description = "Internal Company LLM API Key"
+regex = '''(?i)myco_llm_[a-z0-9]{32}'''
+keywords = ["myco_llm_"]
+
+[allowlist]
+description = "Allow clearly marked mock fixtures"
+paths = [
+  '''\.env\.example$''',
+  '''__tests__/fixtures/.*''',
+  '''src/test/resources/mock-.*'''
+]

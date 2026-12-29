@@ -1,0 +1,19 @@
+# Secrets & local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+credentials.json
+
+# Build & vendor noise
+node_modules/
+dist/
+build/
+target/
+.venv/
+__pycache__/
+.ai-logs/

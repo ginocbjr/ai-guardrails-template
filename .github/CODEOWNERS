@@ -1,0 +1,25 @@
+# Default fallback
+*                               @your-org/engineering-leads
+
+# High-risk application paths
+/src/auth/                      @your-org/security-team @your-org/tech-leads
+/db/migrations/                 @your-org/backend-leads
+package.json                    @your-org/frontend-leads
+package-lock.json               @your-org/frontend-leads
+pom.xml                         @your-org/java-leads
+build.gradle*                   @your-org/java-leads
+pyproject.toml                  @your-org/python-leads
+
+# Protect AI guardrails & CI pipelines from silent edits
+AGENTS.md                       @your-org/ai-coe
+CLAUDE.md                       @your-org/ai-coe
+.claudeignore                   @your-org/ai-coe
+.geminiignore                   @your-org/ai-coe
+/.ai-guardrails/                @your-org/ai-coe
+/.claude/                       @your-org/ai-coe
+/.gemini/                       @your-org/ai-coe
+/.codex/                        @your-org/ai-coe
+/.gitleaks.toml                 @your-org/security-team @your-org/ai-coe
+/.semgrep/                      @your-org/security-team @your-org/ai-coe
+/.github/CODEOWNERS             @your-org/security-team @your-org/ai-coe
+/.github/workflows/             @your-org/devops-team @your-org/security-team

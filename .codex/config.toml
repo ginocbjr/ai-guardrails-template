@@ -1,0 +1,8 @@
+# Project-level OpenAI Codex guardrails
+# Codex automatically reads AGENTS.md at the repository root.
+
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = false

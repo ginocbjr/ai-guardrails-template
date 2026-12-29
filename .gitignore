@@ -1,0 +1,16 @@
+# Local AI agent traces (never commit)
+.ai-logs/
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / Editor / Python cache
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.pyc

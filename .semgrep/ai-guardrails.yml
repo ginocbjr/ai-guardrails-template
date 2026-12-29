@@ -1,0 +1,18 @@
+rules:
+  - id: react-no-dangerously-set-inner-html
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: "Avoid dangerouslySetInnerHTML in React (XSS risk). Sanitize with DOMPurify and get security review if required."
+    pattern: dangerouslySetInnerHTML
+
+  - id: python-no-subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: "Avoid shell=True in subprocess calls (command injection risk). Pass an argument list instead."
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+
+  - id: java-no-runtime-exec
+    languages: [java]
+    severity: ERROR
+    message: "Avoid Runtime.getRuntime().exec() (command injection risk). Use ProcessBuilder with explicit argument arrays."
+    pattern: Runtime.getRuntime().exec(...)
